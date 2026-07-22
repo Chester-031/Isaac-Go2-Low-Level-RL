@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Isaac Lab / RL outputs
+logs/
+outputs/
+videos/
+checkpoints/
+policies/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+events.out.tfevents.*
+
+# Cluster output
+slurm-*.out
+slurm-*.err
+
+# Old or unrelated project material
+assets/
+resources/
+docs/archive/
+old/
+backup/
+Isaac-Go2-Soccer/
+*move_to_ball*
+*kick*
+*franklin*
+
+# Archives and temporary files
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.tmp
+*.bak
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
