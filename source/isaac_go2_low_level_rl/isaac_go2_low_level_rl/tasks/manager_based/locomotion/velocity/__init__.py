@@ -17,3 +17,18 @@ gym.register(
         ),
     },
 )
+
+gym.register(
+    id="Isaac-Go2-Low-Level-Round2-v0",
+    entry_point="isaaclab.envs:ManagerBasedRLEnv",
+    disable_env_checker=True,
+    kwargs={
+        "env_cfg_entry_point": (
+            f"{__name__}.go2_low_level_round2_env_cfg:"
+            "Go2LowLevelRound2EnvCfg"
+        ),
+        "rsl_rl_cfg_entry_point": (
+            f"{agents.__name__}:Go2LowLevelPPORunnerCfg"
+        ),
+    },
+)

@@ -18,6 +18,7 @@ MAX_ITERATIONS="${MAX_ITERATIONS:-1500}"
 SEED="${SEED:-42}"
 DEVICE="${DEVICE:-cuda:0}"
 TASK="${TASK:-Isaac-Go2-Low-Level-Flat-v0}"
+RESUME_CHECKPOINT="${RESUME_CHECKPOINT:-}"
 
 RUN_NAME="${RUN_NAME:-go2_low_level_$(date +%Y%m%d_%H%M%S)}"
 RUN_DIR="${RUN_DIR:-/scratch/lj2634/runs/go2_low_level/${RUN_NAME}}"
@@ -64,6 +65,7 @@ echo "SEED=${SEED}"
 echo "DEVICE=${DEVICE}"
 echo "RUN_NAME=${RUN_NAME}"
 echo "RUN_DIR=${RUN_DIR}"
+echo "RESUME_CHECKPOINT=${RESUME_CHECKPOINT}"
 
 test -d "${PROJECT_DIR}"
 test -x "${ISAACLAB_PYTHON}"
@@ -185,9 +187,24 @@ CONFIG
 
 echo
 echo "=== Starting training ==="
-echo "No pretrained checkpoint, --checkpoint, or --resume is used."
+if [ -n "${RESUME_CHECKPOINT}" ]; then
+    echo "Continuing the same actor from: ${RESUME_CHECKPOINT}"
+else
+    echo "Starting from random initialization."
+fi
 
 # train.py 当前以工作目录为日志根目录。
+# GO2_RESUME_ARGS_V1
+RESUME_ARGS=()
+
+if [ -n "${RESUME_CHECKPOINT}" ]; then
+    test -f "${RESUME_CHECKPOINT}"
+    RESUME_ARGS=(
+        --resume_checkpoint
+        "${RESUME_CHECKPOINT}"
+    )
+fi
+
 # 在 RUN_DIR 中执行，可以确保日志、配置和 checkpoint 全部位于 scratch run 内。
 cd "${RUN_DIR}"
 
@@ -203,7 +220,8 @@ srun --export=ALL --unbuffered \
     --max_iterations "${MAX_ITERATIONS}" \
     --seed "${SEED}" \
     --device "${DEVICE}" \
-    --run_name "${RUN_NAME}"
+    --run_name "${RUN_NAME}" \
+    "${RESUME_ARGS[@]}"
 
 echo
 echo "=== Training finished ==="

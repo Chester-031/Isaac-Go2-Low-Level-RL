@@ -1,0 +1,81 @@
+{
+  "task": "Isaac-Go2-Low-Level-Round2-v0",
+  "checkpoint": "/scratch/lj2634/runs/go2_low_level/go2_round2_axis_pilot_128e_50it_20260723_154219/logs/rsl_rl/go2_low_level/2026-07-23_15-48-32_go2_round2_axis_pilot_128e_50it_20260723_154219/model_1548.pt",
+  "checkpoint_sha256": "f11527e11473224c25b0b6d897736f1aabddea440a5de97de9def2bab543f63a",
+  "seed": 43,
+  "step_dt": 0.02,
+  "fps": 25,
+  "segment_steps": 50,
+  "total_steps": 400,
+  "duration_s": 8.0,
+  "initial_height": 0.4000000059604645,
+  "scene_mean_max": 181.80717592592592,
+  "scene_std_max": 28.53619717737314,
+  "preliminary_pass": false,
+  "segments": [
+    {
+      "phase": "stand",
+      "command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "phase": "forward",
+      "command": [
+        0.45,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "phase": "backward",
+      "command": [
+        -0.4,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "phase": "left (+vy)",
+      "command": [
+        0.0,
+        0.3,
+        0.0
+      ]
+    },
+    {
+      "phase": "right (-vy)",
+      "command": [
+        0.0,
+        -0.3,
+        0.0
+      ]
+    },
+    {
+      "phase": "turn left (+wz)",
+      "command": [
+        0.0,
+        0.0,
+        0.6
+      ]
+    },
+    {
+      "phase": "turn right (-wz)",
+      "command": [
+        0.0,
+        0.0,
+        -0.6
+      ]
+    },
+    {
+      "phase": "stop",
+      "command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

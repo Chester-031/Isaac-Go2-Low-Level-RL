@@ -47,3 +47,14 @@ Isaac-Go2-Soccer/
 # IDE
 .idea/
 .vscode/
+
+# BEGIN GENERATED RL ARTIFACTS
+runs/
+backups/
+round2_preparation_*/
+__pycache__/
+*.pyc
+*.pt
+*.mp4
+events.out.tfevents.*
+# END GENERATED RL ARTIFACTS

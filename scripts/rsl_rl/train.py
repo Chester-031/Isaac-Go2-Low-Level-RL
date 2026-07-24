@@ -30,12 +30,20 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 parser = build_parser()
+parser.add_argument(
+    "--resume_checkpoint",
+    type=str,
+    default=None,
+    help="Absolute RSL-RL checkpoint path to resume.",
+)
+
 args_cli = parser.parse_args()
 
 app_launcher = AppLauncher(args_cli)
 simulation_app = app_launcher.app
 
 import gymnasium as gym
+from isaaclab_tasks.utils.parse_cfg import parse_env_cfg
 import torch
 from rsl_rl.runners import OnPolicyRunner
 
@@ -63,7 +71,11 @@ def main() -> None:
     if args_cli.max_iterations <= 0:
         raise ValueError("--max_iterations must be positive.")
 
-    env_cfg = Go2LowLevelEnvCfg()
+    env_cfg = parse_env_cfg(
+        args_cli.task,
+        device=args_cli.device,
+        num_envs=args_cli.num_envs,
+    )
     agent_cfg = Go2LowLevelPPORunnerCfg()
 
     env_cfg.scene.num_envs = args_cli.num_envs
@@ -101,6 +113,14 @@ def main() -> None:
         log_dir=log_dir,
         device=agent_cfg.device,
     )
+
+    # GO2_RESUME_CHECKPOINT_V1
+    if args_cli.resume_checkpoint:
+        resume_checkpoint = os.path.abspath(args_cli.resume_checkpoint)
+        if not os.path.isfile(resume_checkpoint):
+            raise FileNotFoundError(f"Resume checkpoint not found: {resume_checkpoint}")
+        print(f"[INFO] Loading resume checkpoint: {resume_checkpoint}")
+        runner.load(resume_checkpoint, load_optimizer=True)
     runner.add_git_repo_to_log(__file__)
 
     dump_yaml(os.path.join(log_dir, "params", "env.yaml"), env_cfg)
