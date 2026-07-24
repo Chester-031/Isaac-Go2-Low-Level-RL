@@ -58,3 +58,8 @@ __pycache__/
 *.mp4
 events.out.tfevents.*
 # END GENERATED RL ARTIFACTS
+
+# BEGIN PHASE2 INSPECTION OUTPUTS
+phase2_soccer_inspection_*/
+phase2_soccer_api_*/
+# END PHASE2 INSPECTION OUTPUTS
