@@ -1,0 +1,80 @@
+{
+  "task": "Isaac-Go2-Soccer-Milestone2-v0",
+  "low_level_checkpoint": "/scratch/lj2634/runs/go2_low_level/go2_round2_axis_pilot_128e_50it_20260723_154219/logs/rsl_rl/go2_low_level/2026-07-23_15-48-32_go2_round2_axis_pilot_128e_50it_20260723_154219/model_1548.pt",
+  "low_level_frozen": true,
+  "high_level_actions": [
+    "vx",
+    "vy",
+    "wz"
+  ],
+  "num_envs": 512,
+  "max_iterations": 2000,
+  "low_level_steps_per_action": 5,
+  "high_level_episode_steps": 300,
+  "goal_line_x": 4.02,
+  "goal_center_x": 4.6,
+  "goal_half_width": 0.78,
+  "runner_cfg": {
+    "seed": 42,
+    "device": "cuda:0",
+    "num_steps_per_env": 24,
+    "max_iterations": 2000,
+    "empirical_normalization": null,
+    "obs_groups": {
+      "policy": [
+        "policy"
+      ],
+      "critic": [
+        "policy"
+      ]
+    },
+    "clip_actions": null,
+    "save_interval": 100,
+    "experiment_name": "go2_soccer_high_level_phaseA",
+    "run_name": "go2_soccer_phaseA_512e_2000it_final_20260726_223401",
+    "logger": "tensorboard",
+    "neptune_project": "isaaclab",
+    "wandb_project": "isaaclab",
+    "resume": false,
+    "load_run": ".*",
+    "load_checkpoint": "model_.*.pt",
+    "class_name": "OnPolicyRunner",
+    "policy": {
+      "class_name": "ActorCritic",
+      "init_noise_std": 0.8,
+      "noise_std_type": "scalar",
+      "state_dependent_std": false,
+      "actor_obs_normalization": false,
+      "critic_obs_normalization": false,
+      "actor_hidden_dims": [
+        256,
+        256,
+        128
+      ],
+      "critic_hidden_dims": [
+        256,
+        256,
+        128
+      ],
+      "activation": "elu"
+    },
+    "algorithm": {
+      "class_name": "PPO",
+      "num_learning_epochs": 5,
+      "num_mini_batches": 4,
+      "learning_rate": 0.0005,
+      "schedule": "adaptive",
+      "gamma": 0.99,
+      "lam": 0.95,
+      "entropy_coef": 0.02,
+      "desired_kl": 0.01,
+      "max_grad_norm": 1.0,
+      "value_loss_coef": 1.0,
+      "use_clipped_value_loss": true,
+      "clip_param": 0.2,
+      "normalize_advantage_per_mini_batch": false,
+      "rnd_cfg": null,
+      "symmetry_cfg": null
+    }
+  }
+}
